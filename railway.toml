@@ -1,0 +1,8 @@
+[build]
+builder = "NIXPACKS"
+buildCommand = "cd server && chmod +x mvnw && ./mvnw clean package -DskipTests"
+
+[deploy]
+startCommand = "cd server && java -Dserver.port=$PORT -jar target/collabdocs-0.0.1-SNAPSHOT.jar"
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 10
