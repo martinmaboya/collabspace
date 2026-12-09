@@ -1,0 +1,30 @@
+# Backend
+server/target/
+server/data/
+server/.mvn/
+server/mvnw
+server/mvnw.cmd
+server/HELP.md
+*.class
+*.log
+*.jar
+*.war
+*.ear
+.DS_Store
+
+# Frontend
+client/node_modules/
+client/dist/
+client/.env.local
+client/.env
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
