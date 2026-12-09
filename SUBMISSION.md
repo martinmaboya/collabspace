@@ -2,7 +2,7 @@
 
 **Candidate:** Martin Mr Maboya  
 **Email:** maboyamartin6@gmail.com  
-**Date:** [Date of Submission]
+**Date:** December 9, 2026
 
 ---
 
@@ -36,7 +36,9 @@ This submission contains a complete, working collaborative document editor with 
 
 ## 🚀 Live Deployment
 
-**Live Application URL:** [TO BE DEPLOYED]
+**Live Application URL:** https://collabspace-beta-indol.vercel.app
+
+**Backend API:** https://collabspace-production-d1fe3a23.up.railway.app
 
 **Test Credentials:**
 - User 1: `alice@test.com` / `password123`
@@ -47,7 +49,7 @@ This submission contains a complete, working collaborative document editor with 
 
 ## 🎥 Walkthrough Video
 
-**Video URL:** [YouTube/Loom Link Here]
+**Video URL:** https://www.loom.com/share/1e7a0415f3784f85b53982a07d1fdf49
 
 **Video Contents:**
 1. Login and authentication flow
@@ -503,11 +505,11 @@ For questions about implementation decisions, architecture, or any aspect of thi
 - [x] AI_WORKFLOW.md document
 - [x] SUBMISSION.md (this file)
 - [x] Automated tests included
-- [x] All features working end-to-end
+- [x] All core features working end-to-end
 - [x] Test accounts seeded
-- [ ] Live deployment URL (to be added)
-- [ ] Walkthrough video URL (to be added)
-- [ ] Google Drive folder link (to be added)
+- [x] Live deployment URL added
+- [x] Walkthrough video URL added
+- [ ] Google Drive folder link (to be added before final submission)
 
 ---
 
