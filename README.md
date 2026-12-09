@@ -231,14 +231,52 @@ npm run build
 
 ## Deployment
 
-See [DEPLOYMENT_STEPS.md](./DEPLOYMENT_STEPS.md) for detailed deployment instructions.
+### Option 1: Railway + Vercel (Recommended)
 
-**Quick Summary:**
-1. Push code to GitHub
-2. Deploy backend to Railway
-3. Deploy frontend to Vercel
-4. Update CORS and API URLs
-5. Test production deployment
+#### Backend (Railway)
+1. Create account at https://railway.app
+2. Click "New Project" → "Deploy from GitHub repo"
+3. Select this repository
+4. Configure:
+   - Root Directory: `server`
+   - Build Command: `./mvnw clean package -DskipTests`
+   - Start Command: `java -Dserver.port=$PORT -jar target/*.jar`
+5. Add environment variables:
+   - `JWT_SECRET`: (generate random 32+ character string)
+   - `CORS_ALLOWED_ORIGINS`: (will update after frontend deploy)
+   - `H2_CONSOLE_ENABLED`: `false`
+   - `LOG_LEVEL`: `INFO`
+6. Deploy and note your Railway URL
+
+#### Frontend (Vercel)
+1. Update `client/.env.production` with your Railway backend URL
+2. Push changes to GitHub
+3. Create account at https://vercel.com
+4. Click "Import Project" → select your repository
+5. Configure:
+   - Framework: Vite
+   - Root Directory: `client`
+   - Build Command: `npm run build`
+   - Output Directory: `dist`
+6. Add environment variable:
+   - `VITE_API_URL`: `https://your-railway-url.railway.app/api`
+7. Deploy and note your Vercel URL
+8. Update Railway's `CORS_ALLOWED_ORIGINS` with your Vercel URL
+9. Redeploy Railway backend
+
+### Option 2: Local Demo
+For quick testing without deployment:
+```bash
+# Terminal 1 - Backend
+cd server
+./mvnw spring-boot:run
+
+# Terminal 2 - Frontend
+cd client
+npm install
+npm run dev
+```
+Access at `http://localhost:5173`
 
 ## Known Limitations
 
@@ -285,7 +323,5 @@ Developed as part of the Ajaia assessment submission.
 
 **Documentation:**
 - [ARCHITECTURE.md](./ARCHITECTURE.md) - Technical architecture and design decisions
-- [DEPLOYMENT.md](./DEPLOYMENT.md) - Deployment guide overview
-- [DEPLOYMENT_STEPS.md](./DEPLOYMENT_STEPS.md) - Detailed deployment walkthrough
 - [AI_WORKFLOW.md](./AI_WORKFLOW.md) - AI-assisted development process
 - [SUBMISSION.md](./SUBMISSION.md) - Assessment submission details
