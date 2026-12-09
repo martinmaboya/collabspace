@@ -1,9 +1,6 @@
 # Backend
 server/target/
 server/data/
-server/.mvn/
-server/mvnw
-server/mvnw.cmd
 server/HELP.md
 *.class
 *.log
