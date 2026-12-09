@@ -9,7 +9,6 @@ const Dashboard: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [showNewDoc, setShowNewDoc] = useState(false);
   const [newTitle, setNewTitle] = useState('');
-  const [uploadFile, setUploadFile] = useState<File | null>(null);
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
@@ -36,17 +35,6 @@ const Dashboard: React.FC = () => {
       navigate(`/document/${doc.id}`);
     } catch (error) {
       console.error('Error creating document:', error);
-    }
-  };
-
-  const handleFileUpload = async () => {
-    if (!uploadFile) return;
-    
-    try {
-      const doc = await documentApi.upload(uploadFile);
-      navigate(`/document/${doc.id}`);
-    } catch (error: any) {
-      alert(error.response?.data?.message || 'Error uploading file');
     }
   };
 
